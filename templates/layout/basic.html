@@ -11,10 +11,13 @@
         <h1>Обьявления</h1>
     </header>
     <nav>
-        <a href="{% url 'index' %}">Главная</a>
-        <a href="{% url 'add' %}"> Добавить </a>
+        <a href="{% url 'bboard:index' %}">Главная</a>
+        <a href="{% url 'bboard:add' %}"> Добавить </a>
+
         {%  for rubric in rubrics  %}
-                 <a href="{% url 'by_rubric' rubric.pk %}">{{ rubric.name }}</a>
+            {% url 'bboard:by_rubric' rubric_id=rubric.pk as rubric_url %}
+                 <a href="{{ rubric_url }}">
+                     {{ rubric.name }}</a>
         {% endfor %}
     </nav>
 
@@ -22,5 +25,10 @@
         {% block content %}
         {% endblock %}
     </section>
+
+
+<footer>
+    {% now 'm Y' %}
+</footer>
 </body>
 </html>
