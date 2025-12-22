@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title  %}Главная{% endblock %} :: Доска обьявлений</title>
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
@@ -22,8 +23,13 @@
     </section>
 
 
+
+
+
 <footer>
     {% now 'm Y' %}
 </footer>
+
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
 </body>
 </html>
