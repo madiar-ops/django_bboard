@@ -1,4 +1,5 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,19 +11,13 @@
     <header>
         <h1>Обьявления</h1>
     </header>
-    <nav>
-        <a href="{% url 'bboard:index' %}">Главная</a>
-        <a href="{% url 'bboard:add' %}"> Добавить </a>
 
-        {%  for rubric in rubrics  %}
-            {% url 'bboard:by_rubric' rubric_id=rubric.pk as rubric_url %}
-                 <a href="{{ rubric_url }}">
-                     {{ rubric.name }}</a>
-        {% endfor %}
-    </nav>
+    {% include 'layout/inc/main_menu.html' %}
+
 
     <section>
         {% block content %}
+        <p>Содержимое базового шаблона</p>
         {% endblock %}
     </section>
 
