@@ -1,4 +1,7 @@
+from django.contrib.auth.decorators import permission_required
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
+from django.contrib.auth import get_user
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, get_list_or_404
 from django.urls import reverse_lazy, reverse
@@ -12,12 +15,21 @@ from django.views.generic.base import TemplateView
 from bboard.forms import BbForm
 from bboard.models import Bb, Rubric
 
-
+# @permission_required('bboard.change_bb')
 def index(request):
+    if request.user.is_authenticated:
+        pass
+
+    current_user = get_user(request)
+    if current_user.is_authenticated:
+        current_user.username
+        pass
+
+
     bbs = Bb.objects.all()
     rubrics = Rubric.objects.all()
 
-    paginator = Paginator(bbs, 3)
+    paginator = Paginator(bbs, 2)
     if 'page' in request.GET:
         page_num  = request.GET['page']
     else:
@@ -72,7 +84,7 @@ def by_rubric(request, rubric_id):
 
 
 # class BbCreateView(FormView):
-class BbCreateView(CreateView):
+class BbCreateView(LoginRequiredMixin, CreateView):
     template_name = 'bboard/bb_create.html'
     form_class = BbForm
     initial = {'price': 0.0}
