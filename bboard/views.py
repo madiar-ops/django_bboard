@@ -188,3 +188,16 @@ def bb_detail(request, bb_id):
     bb = get_object_or_404(Bb, pk=bb_id)
     context = {'bb': bb}
     return render(request, 'bb_detail.html', context)
+
+
+def add_img(request):
+    if request.method == 'POST':
+        form = ImgForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return HttpResponseRedirect(reverse('bboard:index'))
+        else:
+            form = ImgForm()
+
+        context = {'form': form}
+        return render(request, 'bboard/add_img.html', context)
