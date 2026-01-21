@@ -12,7 +12,7 @@ class BbForm(ModelForm):
 
 
 class ImgForm(forms.ModelForm):
-    img = forms.ImageField(
+    Img = forms.ImageField(
         label='Изображение',
         validators=[validators.FileExtensionValidator(allowed_extensions=('gif', 'jpg', 'png'))],
         error_messages={

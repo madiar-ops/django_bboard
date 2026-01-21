@@ -4,7 +4,7 @@ from django.views.generic import CreateView
 from bboard.models import Bb
 from bboard.views import (index, by_rubric, BbCreateView,
                           add, add_and_save,
-                          BbRubricBbsView, BbDetailView, BbEditView, BbDeleteView,add_img)
+                          BbRubricBbsView, BbDetailView, BbEditView, BbDeleteView,add_img, api_rubrics)
 
 app_name = 'bboard'
 
@@ -22,6 +22,8 @@ urlpatterns = [
     path('edit/<int:pk>/', BbEditView.as_view(), name='edit'),
     path('delete/<int:pk>/', BbDeleteView.as_view(), name='delete'),
     path('addimg/', add_img, name='add_img'),
+
+    path('api/v1/rubrics/', api_rubrics),
 
     path('', index, name='index'),
 ]

@@ -158,7 +158,7 @@ class Bb(models.Model):
         ordering = ('-published',)
 
     class Img(models.Model):
-        img = models.ImageField(
+        Img = models.ImageField(
             verbose_name='Изобржение',
             upload_to=get_timestamp_path,
         )

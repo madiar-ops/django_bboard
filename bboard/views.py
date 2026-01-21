@@ -2,7 +2,8 @@ from django.contrib.auth.decorators import permission_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
 from django.contrib.auth import get_user
-from django.http import HttpResponseRedirect
+from django.core.serializers import serialize
+from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import render, get_object_or_404, get_list_or_404
 from django.urls import reverse_lazy, reverse
 from django.views import View
@@ -11,9 +12,13 @@ from django.views.generic import CreateView, FormView, UpdateView, DeleteView
 from django.views.generic.list import ListView
 from django.views.generic.detail import DetailView
 from django.views.generic.base import TemplateView
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
 
-from bboard.forms import BbForm
-from bboard.models import Bb, Rubric
+from bboard.forms import BbForm, ImgForm
+from bboard.models import Bb, Rubric, Img
+from bboard.serializers import RubricSerializer
+
 
 # @permission_required('bboard.change_bb')
 def index(request):
@@ -201,3 +206,10 @@ def add_img(request):
 
         context = {'form': form}
         return render(request, 'bboard/add_img.html', context)
+@api_view(['GET'])
+def api_rubrics(request):
+    if request.method == 'GET':
+        rubrics = Rubric.objects.all()
+        serializer = RubricSerializer(rubrics, many=True)
+        # return JsonResponse(serializer.data, safe=False)
+        return Response(serializer.data)
